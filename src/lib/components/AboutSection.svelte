@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
+	import I18nHtml from './I18nHtml.svelte';
 
 	let visible = $state(false);
 	let aboutRef = $state<HTMLElement | null>(null);
@@ -43,8 +44,8 @@
 			</h1>
 		</div>
 		<div class="about-text flex w-full flex-col gap-6 text-sm text-muted-foreground md:w-[85%] md:text-base">
-			<p>{@html $_('about.para1')}</p>
-			<p>{@html $_('about.para2')}</p>
+			<p><I18nHtml key="about.para1" /></p>
+			<p><I18nHtml key="about.para2" /></p>
 		</div>
 	</div>
 

@@ -1,4 +1,6 @@
 <script>
+	import { _ } from 'svelte-i18n';
+
 	let { title = '', description = '', tags = [], image = '', link = '#', delay = 0 } = $props();
 </script>
 
@@ -28,7 +30,7 @@
 					d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
 				/>
 			</svg>
-			Ver projeto
+			{$_('projects.view_project')}
 		</div>
 	</div>
 	<div class="flex flex-1 flex-col p-6">

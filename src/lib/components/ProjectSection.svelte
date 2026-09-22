@@ -3,9 +3,9 @@
 	import { _ } from 'svelte-i18n';
 	import ProjectCard from './ProjectCard.svelte';
 	import TelaFluxoCaixa from '$lib/assets/images/tela-fluxo-caixa.png';
-	import TelaSilvaDiesel from '$lib/assets/images/tela-silva-diesel.png';
-	import TelaControleEstoque from '$lib/assets/images/tela-estoque-php.png';
-	import TelaNLW from '$lib/assets/images/tela-nlw.jpeg';
+	import TelaBloomy from '$lib/assets/images/tela-bloomy.png';
+	import TelaEstoque from '$lib/assets/images/tela-estoque.png';
+	import TelaPortfolio from '$lib/assets/images/tela-portfolio.png';
 	import { Button } from './ui/button';
 	import { Github } from 'lucide-svelte';
 
@@ -15,27 +15,27 @@
 	const projectData = [
 		{
 			id: 'fluxo_caixa',
-			tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Tailwind CSS'],
+			tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Turso', 'Tailwind CSS', 'Recharts'],
 			image: TelaFluxoCaixa,
 			link: 'https://github.com/larissa04alves/fluxo-caixa-sistema/'
 		},
 		{
-			id: 'silva_diesel',
-			tags: ['Svelte', 'Tailwind CSS', 'Vercel'],
-			image: TelaSilvaDiesel,
-			link: 'https://github.com/larissa04alves/Site-Silva-Diesel'
+			id: 'controle_de_estoque',
+			tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'better-auth', 'Tailwind CSS'],
+			image: TelaEstoque,
+			link: 'https://github.com/silvadiesel/controle-de-estoque'
 		},
 		{
-			id: 'estoque',
-			tags: ['PHP', 'Xampp', 'PostgreSQL', 'Tailwind CSS'],
-			image: TelaControleEstoque,
-			link: 'https://github.com/larissa04alves/controle_estoque-php'
+			id: 'bloomy',
+			tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Turso', 'PWA', 'Turborepo'],
+			image: TelaBloomy,
+			link: 'https://github.com/larissa04alves/bloomy'
 		},
 		{
-			id: 'nlw',
-			tags: ['React', 'NodeJs', 'Fastify', 'Drizzle ORM', 'TanStack Query', 'TypeScript', 'Docker', 'GeminiAPI'],
-			image: TelaNLW,
-			link: 'https://github.com/larissa04alves/web'
+			id: 'portfolio',
+			tags: ['SvelteKit', 'Svelte', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+			image: TelaPortfolio,
+			link: 'https://github.com/larissa04alves/portfolio-project'
 		}
 	];
 
@@ -80,7 +80,8 @@
 	>
 		<p class="font-mono text-xs tracking-wider text-primary md:text-sm">{$_('projects.tag')}</p>
 		<h2 class="text-3xl font-bold text-foreground md:text-5xl">
-			{$_('projects.headline')} <span class="text-primary">{$_('projects.headline_highlight')}</span>
+			{$_('projects.headline')}
+			<span class="text-primary">{$_('projects.headline_highlight')}</span>
 		</h2>
 		<p class="mx-auto max-w-2xl text-sm text-muted-foreground md:text-base">
 			{$_('projects.description')}
@@ -112,6 +113,7 @@
 		class="rounded-lg border border-border px-4 py-4 text-sm font-medium text-foreground
                  transition-all duration-300 hover:border-primary hover:bg-transparent hover:text-primary md:px-6 md:py-6 md:text-base"
 	>
-		<Github /> {$_('projects.cta_github')}
+		<Github />
+		{$_('projects.cta_github')}
 	</Button>
 </section>

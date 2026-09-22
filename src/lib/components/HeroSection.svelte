@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
+	import I18nHtml from './I18nHtml.svelte';
 	import BackgroundElements from '$lib/components/background/BackgroundElements.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import { ArrowRight } from 'lucide-svelte';
@@ -40,7 +41,7 @@
 					</div>
 
 					<p class="hero-description w-full text-sm md:w-[90%] md:text-base">
-						{@html $_('hero.description')}
+						<I18nHtml key="hero.description" />
 					</p>
 
 					<!-- Buttons area -->
