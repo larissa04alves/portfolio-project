@@ -105,7 +105,7 @@
 			<!-- CTA Button -->
 			<div class="mt-10 flex justify-center" style="animation: slide-in 0.3s ease-out 0.5s both;">
 				<a
-					href="/larissa-alves-cv.pdf"
+					href="/curriculo-larissa-alves.pdf"
 					target="_blank"
 					onclick={closeMenu}
 					class="group relative inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4
