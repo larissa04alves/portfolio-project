@@ -31,3 +31,5 @@ bun.lockb
 
 # pnpm
 pnpm-lock.yaml
+# Superpowers (visual companion)
+.superpowers/
