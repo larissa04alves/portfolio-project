@@ -15,7 +15,22 @@
 		{
 			title: 'Backend',
 			icon: '⚙️',
-			skills: ['Node.js', 'Java', 'Python', 'PostgreSQL', 'MongoDB', 'Spring Framework', 'PHP']
+			skills: ['Node.js', 'Java', 'PostgreSQL', 'MongoDB', 'Spring Framework', 'PHP']
+		},
+		{
+			title: 'Data Science & ML',
+			icon: '🧠',
+			skills: [
+				'Python',
+				'pandas',
+				'NumPy',
+				'scikit-learn',
+				'Jupyter',
+				'PyTorch',
+				'Hugging Face',
+				'LoRA / QLoRA',
+				'OCR (VLMs)'
+			]
 		},
 		{
 			title: 'DevOps & Tools',
@@ -61,7 +76,7 @@
 
 	<!-- Skill cards -->
 	<div
-		class="flex w-full max-w-6xl flex-col items-stretch gap-4 transition-all duration-700 md:flex-row"
+		class="grid w-full max-w-6xl gap-4 transition-all duration-700 md:grid-cols-2"
 		style="opacity: {visible ? 1 : 0}; transform: translateY({visible
 			? '0'
 			: '20px'}); transition-delay: 0.1s"

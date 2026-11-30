@@ -97,4 +97,13 @@
 		font-weight: 600;
 		color: var(--color-primary);
 	}
+
+	.about-text :global(a) {
+		text-underline-offset: 4px;
+	}
+
+	.about-text :global(a:hover) {
+		text-decoration: underline;
+		text-decoration-color: var(--color-primary);
+	}
 </style>

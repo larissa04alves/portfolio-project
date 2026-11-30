@@ -5,7 +5,7 @@
 	import TelaFluxoCaixa from '$lib/assets/images/tela-fluxo-caixa.png';
 	import TelaBloomy from '$lib/assets/images/tela-bloomy.png';
 	import TelaEstoque from '$lib/assets/images/tela-estoque.png';
-	import TelaPortfolio from '$lib/assets/images/tela-portfolio.png';
+	import TelaSteamRetention from '$lib/assets/images/tela-steam-retention.png';
 	import { Button } from './ui/button';
 	import { Github } from 'lucide-svelte';
 
@@ -13,6 +13,12 @@
 	let projectsRef = $state<HTMLElement | null>(null);
 
 	const projectData = [
+		{
+			id: 'steam_retention',
+			tags: ['Python', 'pandas', 'scikit-learn', 'Seaborn', 'Jupyter'],
+			image: TelaSteamRetention,
+			link: 'https://github.com/larissa04alves/steam-review-retention'
+		},
 		{
 			id: 'fluxo_caixa',
 			tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Turso', 'Tailwind CSS', 'Recharts'],
@@ -30,12 +36,6 @@
 			tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Turso', 'PWA', 'Turborepo'],
 			image: TelaBloomy,
 			link: 'https://github.com/larissa04alves/bloomy'
-		},
-		{
-			id: 'portfolio',
-			tags: ['SvelteKit', 'Svelte', 'TypeScript', 'Tailwind CSS', 'Vercel'],
-			image: TelaPortfolio,
-			link: 'https://github.com/larissa04alves/portfolio-project'
 		}
 	];
 
