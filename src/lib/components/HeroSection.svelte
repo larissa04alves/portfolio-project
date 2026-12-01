@@ -1,149 +1,190 @@
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
-	import I18nHtml from './I18nHtml.svelte';
 	import BackgroundElements from '$lib/components/background/BackgroundElements.svelte';
-	import Button from '$lib/components/ui/button/button.svelte';
-	import { ArrowRight } from 'lucide-svelte';
-	import GithubLogo from '$lib/assets/icons/github-logo.webp';
-	import LinkedinLogo from '$lib/assets/icons/linkedin-logo.webp';
-	import InstagramLogo from '$lib/assets/icons/instagram-logo.webp';
-	import perfilImage from '$lib/assets/images/perfil-image.webp';
-	import CodeBlock from './CodeBlock.svelte';
+	import NeuralNetwork from '$lib/components/hero/NeuralNetwork.svelte';
 
-	const codeSnippet = `const developer = {
-  name: "Larissa Alves",
-  role: "Fullstack Developer",
-  skills: ["React", "Svelte", "TypeScript", "Java", "Python"],
+	type Token = [cls: string, text: string];
 
-  buildUsefulThings() {
-    return problems.map((p) => solve(p));
-  }
-};`;
+	const str = (text: string): Token => ['str', `"${text}"`];
+	const list = (...items: string[]): Token[] => [
+		['', '['],
+		...items.flatMap((item, i): Token[] => (i ? [['', ', '], str(item)] : [str(item)])),
+		['', '],']
+	];
+
+	// fica em inglês nos dois idiomas, como código de verdade
+	const codeLines: Token[][] = [
+		[
+			['kw', 'const'],
+			['', ' developer = {']
+		],
+		[['prop', '  role'], ['', ': '], str('Fullstack Developer'), ['', ',']],
+		[['prop', '  stack'], ['', ': '], ...list('Svelte', 'React', 'TypeScript')],
+		[['prop', '  ml'], ['', ': '], ...list('Python', 'PyTorch')],
+		[['prop', '  focus'], ['', ': '], ...list('performance', 'usability')],
+		[['', '};']]
+	];
 </script>
 
 <section class="flex flex-col">
 	<BackgroundElements>
-		<div class="flex w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 md:gap-16">
-			<div
-				class="flex w-full flex-col-reverse items-center justify-center gap-8 md:flex-row md:gap-0"
-			>
-				<!-- Main text area -->
-				<div class="flex w-full flex-col gap-4 md:w-1/2 md:gap-6">
-					<div class="flex flex-col gap-1">
-						<h3 class="font-mono text-sm md:text-base">{$_('hero.greeting')}</h3>
-						<h1 class="flex flex-col text-4xl font-bold md:text-6xl">
-							Larissa <span class="text-primary">Alves</span>
-						</h1>
-						<div class="flex items-center gap-1 font-mono">
-							<h1 class="text-xl font-semibold text-primary md:text-2xl">></h1>
-							<p class="text-base text-muted-foreground md:text-xl">Fullstack Developer</p>
-						</div>
-					</div>
+		<div class="hero">
+			<div class="intro">
+				<h1>Larissa <span>Alves</span></h1>
 
-					<p class="hero-description w-full text-sm md:w-[90%] md:text-base">
-						<I18nHtml key="hero.description" />
-					</p>
-
-					<!-- Buttons area -->
-					<div class="flex gap-4">
-						<Button
-							href="#projects"
-							variant="ghost"
-							class="flex items-center gap-2 rounded-lg bg-primary/90 px-4
-                 py-4 text-sm font-medium text-primary-foreground
-                 hover:bg-primary hover:shadow-xl hover:shadow-primary/30 md:px-6 md:py-6 md:text-base"
-							>{$_('hero.cta')} <ArrowRight class="h-4 w-4 md:h-6 md:w-6" /></Button
-						>
-					</div>
-					<!-- Social links area -->
-					<div class="flex items-center">
-						<div>
-							<Button
-								href="https://github.com/larissa04alves"
-								target="_blank"
-								variant="ghost"
-								class="cursor-pointer hover:bg-transparent"
-								><img src={GithubLogo} alt="GitHub Logo" loading="eager" /></Button
-							>
+				<div class="code">
+					{#each codeLines as line, i (i)}
+						<div class="line" style="animation-delay: {0.1 + i * 0.12}s">
+							{#each line as [cls, text], j (j)}
+								<span class={cls}>{text}</span>
+							{/each}
 						</div>
-						<div>
-							<Button
-								href="https://www.linkedin.com/in/larissa-alvess/"
-								target="_blank"
-								variant="ghost"
-								class="cursor-pointer hover:bg-transparent"
-								><img src={LinkedinLogo} alt="LinkedIn Logo" loading="eager" /></Button
-							>
-						</div>
-						<div>
-							<Button
-								href="https://www.instagram.com/_alvesslari/ "
-								target="_blank"
-								variant="ghost"
-								class="cursor-pointer hover:bg-transparent"
-								><img src={InstagramLogo} alt="Instagram Logo" loading="eager" /></Button
-							>
-						</div>
-					</div>
+					{/each}
 				</div>
 
-				<div class="relative w-full animate-slide-left md:w-1/2">
-					<div class="relative z-10 pb-4 md:pb-6">
-						<!-- Profile image -->
-						<div class="relative mx-auto h-48 w-48 sm:h-56 sm:w-56 md:h-64 md:w-64 lg:h-72 lg:w-72">
-							<div
-								class="absolute inset-0 animate-pulse-glow rounded-full bg-primary/30 blur-2xl"
-							></div>
-							<div
-								class="relative h-full w-full overflow-hidden rounded-full border-2 border-primary/50 bg-card"
-							>
-								<img src={perfilImage} alt="Foto de perfil" class="h-full w-full object-cover" />
-							</div>
-
-							<!-- Floating Badge -->
-							<div
-								class="absolute -right-1 -bottom-1 animate-float rounded-full border border-primary bg-card px-3 py-1 font-mono text-xs text-primary md:-right-2 md:-bottom-2 md:px-4 md:py-2 md:text-sm"
-							>
-								&lt;dev/&gt;
-							</div>
-						</div>
-					</div>
-
-					<!-- Code Block -->
-					<div
-						class="hidden transform transition-transform duration-300 hover:scale-[1.02] md:block"
-					>
-						<CodeBlock code={codeSnippet} language="typescript" />
-					</div>
-
-					<!-- Floating Elements -->
-					<div
-						class="absolute -top-4 -right-4 h-12 w-12 animate-float rounded-xl border border-primary/30 md:-top-8 md:-right-8 md:h-16 md:w-16"
-						style="animation-delay: -2s"
-					></div>
-					<div
-						class="absolute -bottom-2 -left-2 h-6 w-6 animate-float rounded-lg bg-primary/20 md:-bottom-4 md:-left-4 md:h-8 md:w-8"
-						style="animation-delay: -4s"
-					></div>
+				<div class="actions">
+					<a href="#projects" class="action primary">{$_('nav.projects')}</a>
+					<a href="#contact" class="action">{$_('nav.contact')}</a>
 				</div>
 			</div>
 
-			<!-- Scroll Indicator -->
-			<div class="hidden animate-fade-in flex-col items-center gap-2 md:flex">
-				<span class="font-mono text-xs text-muted-foreground">scroll</span>
-				<div
-					class="flex h-8 w-5 justify-center rounded-full border border-muted-foreground/50 pt-1"
-				>
-					<div class="h-2 w-1 animate-bounce rounded-full bg-primary"></div>
-				</div>
-			</div>
+			<NeuralNetwork />
 		</div>
 	</BackgroundElements>
 </section>
 
 <style>
-	.hero-description :global(strong) {
-		font-weight: 600;
+	.hero {
+		display: flex;
+		width: min(calc(var(--u) * 72), calc(100vw - 3rem));
+		align-items: center;
+		justify-content: space-between;
+		gap: calc(var(--u) * 2);
+	}
+	.intro {
+		display: flex;
+		width: 42%;
+		flex: none;
+		flex-direction: column;
+		gap: calc(var(--u) * 1.5);
+		animation: var(--animate-slide-up);
+	}
+	h1 {
+		font-size: calc(var(--u) * 4.1);
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		line-height: 1;
+	}
+	h1 span {
+		display: block;
 		color: var(--color-primary);
+	}
+
+	.code {
+		max-width: 100%;
+		align-self: flex-start;
+		overflow: hidden;
+		padding: calc(var(--u) * 0.9) var(--u);
+		border: 1px solid var(--color-border);
+		border-radius: calc(var(--u) * 0.75);
+		background: oklch(0.15 0.02 285 / 0.8);
+		counter-reset: line;
+		font-family: var(--font-mono);
+		font-size: calc(var(--u) * 0.86);
+		line-height: 1.75;
+	}
+	/* flex descarta os espaços que o template deixa entre os spans; a indentação vem do próprio texto */
+	.line {
+		display: flex;
+		opacity: 0;
+		animation: line-in 0.4s ease-out forwards;
+		white-space: pre;
+	}
+	.line::before {
+		width: 1.1em;
+		flex: none;
+		margin-right: 1em;
+		color: var(--color-muted-foreground);
+		content: counter(line);
+		counter-increment: line;
+		opacity: 0.5;
+		text-align: right;
+	}
+	@keyframes line-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	.kw {
+		color: var(--color-primary);
+	}
+	.str {
+		color: oklch(0.82 0.13 160);
+	}
+	.prop {
+		color: oklch(0.8 0.1 230);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--u);
+	}
+	.action {
+		padding: 0.6em 1.1em;
+		border: 1px solid var(--color-border);
+		border-radius: 0.5em;
+		color: var(--color-muted-foreground);
+		font-family: var(--font-mono);
+		font-size: calc(var(--u) * 0.88);
+		font-weight: 500;
+		text-transform: lowercase;
+		transition:
+			color 0.25s,
+			border-color 0.25s;
+	}
+	.action:hover {
+		color: var(--color-foreground);
+	}
+	.action.primary {
+		border-color: transparent;
+		background: var(--color-secondary);
+		color: var(--color-primary);
+	}
+	.action.primary:hover {
+		border-color: var(--color-border);
+		color: var(--color-primary);
+	}
+
+	@media (max-width: 1023px) {
+		.hero {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2rem;
+			padding-block: 1.5rem 3rem;
+		}
+		.intro {
+			width: 100%;
+		}
+	}
+	@media (max-width: 520px) {
+		h1 {
+			font-size: calc(var(--u) * 4.4);
+		}
+		.code {
+			font-size: calc(var(--u) * 0.8);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.intro,
+		.line {
+			opacity: 1;
+			animation: none;
+		}
 	}
 </style>

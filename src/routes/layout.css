@@ -121,6 +121,21 @@
 	}
 }
 
+:root {
+	/* unidade fluida do Hero e da navbar: 16px em 1440×900, encolhe em telas menores ou baixas e cresce em monitores grandes */
+	--u: clamp(11.5px, min(1.111vw, 1.777vh), 26px);
+}
+@media (max-width: 1023px) {
+	:root {
+		--u: 15px;
+	}
+}
+@media (max-width: 520px) {
+	:root {
+		--u: 13.5px;
+	}
+}
+
 html {
 	scroll-behavior: smooth;
 }

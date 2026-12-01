@@ -11,9 +11,20 @@
     "download_cv": "Download CV"
   },
   "hero": {
-    "greeting": "👋 Olá eu sou",
-    "description": "Desenvolvo aplicações modernas com foco em <strong>performance</strong> e <strong>usabilidade</strong>, oferecendo experiências mais intuitivas e funcionais.",
-    "cta": "Ver projetos"
+    "net": {
+      "inputs": {
+        "problem": "problema",
+        "data": "dados",
+        "design": "design",
+        "coffee": "café ☕"
+      },
+      "outputs": {
+        "front": "interface no ar",
+        "back": "API entregue",
+        "ml": "modelo treinado",
+        "any": "código rodando"
+      }
+    }
   },
   "about": {
     "tag": "// Sobre mim",

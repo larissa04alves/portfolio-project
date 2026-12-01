@@ -3,6 +3,13 @@
 	import { _ } from 'svelte-i18n';
 	import { Button } from './ui/button';
 	import LocaleToggle from './LocaleToggle.svelte';
+	import { Github, Instagram, Linkedin } from 'lucide-svelte';
+
+	const socials = [
+		{ label: 'GitHub', href: 'https://github.com/larissa04alves', icon: Github },
+		{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/larissa-alvess/', icon: Linkedin },
+		{ label: 'Instagram', href: 'https://www.instagram.com/_alvesslari/', icon: Instagram }
+	];
 
 	let scrolled = $state(false);
 	let activeSection = $state('');
@@ -41,12 +48,12 @@
 		? 'bg-background/80 backdrop-blur-lg'
 		: 'bg-transparent'}"
 >
-	<a href="/" class="font-mono text-5xl font-bold text-accent">
+	<a href="/" class="font-mono text-[calc(var(--u)*3)] leading-none font-bold text-accent">
 		&gt;<span class="cursor-blink">_</span>
 	</a>
 
-	<div class="flex items-center gap-8">
-		<ul class="flex items-center gap-8">
+	<div class="flex items-center gap-[calc(var(--u)*2)]">
+		<ul class="flex items-center gap-[calc(var(--u)*2)] text-[length:var(--u)]">
 			<li>
 				<a
 					href="#about"
@@ -89,15 +96,36 @@
 			</li>
 		</ul>
 
-		<LocaleToggle />
-
-		<Button
-			variant="ghost"
-			class="rounded-md border border-primary font-medium text-foreground
-           transition-all duration-300 hover:border-accent hover:bg-transparent hover:text-accent"
+		<div
+			class="hidden items-center gap-[calc(var(--u)*0.9)] border-r border-border pr-[calc(var(--u)*1.25)] lg:flex"
 		>
-			<a href="/curriculo-larissa-alves.pdf" target="_blank">{$_('nav.download_cv')}</a>
-		</Button>
+			{#each socials as social (social.label)}
+				<a
+					href={social.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={social.label}
+					class="text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:text-primary"
+				>
+					<social.icon class="size-[calc(var(--u)*1.2)]" aria-hidden="true" />
+				</a>
+			{/each}
+		</div>
+
+		<!-- toggle e botão têm medidas fixas: acompanham a escala do resto em degraus -->
+		<div
+			class="flex items-center gap-[calc(var(--u)*1.25)] min-[1800px]:[zoom:1.2] min-[2300px]:[zoom:1.5]"
+		>
+			<LocaleToggle />
+
+			<Button
+				variant="ghost"
+				class="rounded-md border border-primary font-medium text-foreground
+	           transition-all duration-300 hover:border-accent hover:bg-transparent hover:text-accent"
+			>
+				<a href="/curriculo-larissa-alves.pdf" target="_blank">{$_('nav.download_cv')}</a>
+			</Button>
+		</div>
 	</div>
 </nav>
 

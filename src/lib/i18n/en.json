@@ -11,9 +11,20 @@
     "download_cv": "Download CV"
   },
   "hero": {
-    "greeting": "👋 Hi, I'm",
-    "description": "I build modern applications focused on <strong>performance</strong> and <strong>usability</strong>, delivering more intuitive and functional experiences.",
-    "cta": "See projects"
+    "net": {
+      "inputs": {
+        "problem": "problem",
+        "data": "data",
+        "design": "design",
+        "coffee": "coffee ☕"
+      },
+      "outputs": {
+        "front": "interface shipped",
+        "back": "API delivered",
+        "ml": "model trained",
+        "any": "code running"
+      }
+    }
   },
   "about": {
     "tag": "// About me",
