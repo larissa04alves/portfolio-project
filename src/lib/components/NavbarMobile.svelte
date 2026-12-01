@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { ArrowRight } from 'lucide-svelte';
 	import { _ } from 'svelte-i18n';
 	import LocaleToggle from './LocaleToggle.svelte';
 
@@ -24,12 +23,21 @@
 </script>
 
 <!-- Header -->
-<header class="fixed top-0 right-0 left-0 z-50 md:hidden">
+<!-- fechada: cápsula flutuante como a navbar de desktop; aberta: a barra inteira do menu -->
+<header
+	class="fixed top-0 right-0 left-0 z-50 transition-all duration-300 md:hidden {isOpen
+		? ''
+		: 'px-4 pt-3'}"
+>
 	<div
-		class="flex items-center justify-between border-b border-border bg-background/95 px-6 py-4 backdrop-blur-sm"
+		class="flex items-center justify-between border-border transition-all duration-300 {isOpen
+			? 'border-b bg-background/95 px-6 py-4 backdrop-blur-sm'
+			: 'rounded-full border bg-[oklch(0.14_0.02_285/0.7)] py-1.5 pr-2 pl-5 shadow-[0_10px_34px_oklch(0_0_0/0.35)] backdrop-blur-lg'}"
 	>
-		<a href="/" class="font-mono text-xl font-bold text-primary">
-			<span class="text-foreground">&gt;</span>_
+		<a href="/" class="font-mono text-xl font-bold {isOpen ? 'text-primary' : 'text-accent'}">
+			<span class={isOpen ? 'text-foreground' : ''}>&gt;</span><span
+				class={isOpen ? '' : 'cursor-blink'}>_</span
+			>
 		</a>
 
 		<button
@@ -102,21 +110,6 @@
 				{/each}
 			</nav>
 
-			<!-- CTA Button -->
-			<div class="mt-10 flex justify-center" style="animation: slide-in 0.3s ease-out 0.5s both;">
-				<a
-					href="/curriculo-larissa-alves.pdf"
-					target="_blank"
-					onclick={closeMenu}
-					class="group relative inline-flex items-center gap-3 rounded-full bg-primary px-8 py-4
-						text-lg font-medium text-primary-foreground transition-all duration-300
-						hover:shadow-lg hover:shadow-primary/50"
-				>
-					<span>{$_('nav.download_cv')}</span>
-					<ArrowRight class="size-5 " />
-				</a>
-			</div>
-
 			<!-- Language Switcher -->
 			<div class="mt-6 flex justify-center" style="animation: slide-in 0.3s ease-out 0.55s both;">
 				<LocaleToggle />
@@ -169,6 +162,21 @@
 {/if}
 
 <style>
+	.cursor-blink {
+		display: inline-block;
+		animation: cursor-blink 1s steps(2, start) infinite;
+	}
+	@keyframes cursor-blink {
+		0%,
+		50% {
+			opacity: 1;
+		}
+		50.01%,
+		100% {
+			opacity: 0;
+		}
+	}
+
 	@keyframes fade-in {
 		from {
 			opacity: 0;
