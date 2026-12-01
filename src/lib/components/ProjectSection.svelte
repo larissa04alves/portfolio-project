@@ -2,9 +2,9 @@
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 	import ProjectCard from './ProjectCard.svelte';
-	import TelaFluxoCaixa from '$lib/assets/images/tela-fluxo-caixa.png';
-	import TelaBloomy from '$lib/assets/images/tela-bloomy.png';
-	import TelaEstoque from '$lib/assets/images/tela-estoque.png';
+	import TelaFluxoCaixa from '$lib/assets/images/tela-fluxo-caixa.webp';
+	import TelaBloomy from '$lib/assets/images/tela-bloomy.webp';
+	import TelaEstoque from '$lib/assets/images/tela-core-controler.webp';
 	import TelaSteamRetention from '$lib/assets/images/tela-steam-retention.png';
 	import { Button } from './ui/button';
 	import { Github } from 'lucide-svelte';
