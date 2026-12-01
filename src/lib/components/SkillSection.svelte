@@ -1,43 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
-	import SkillBadge from './SkillBadge.svelte';
+	import StackTile from './stack/StackTile.svelte';
+	import { stackCategories } from './stack/stack-data';
 
 	let visible = $state(false);
 	let skillsRef = $state<HTMLElement | null>(null);
-
-	const skillCategories = [
-		{
-			title: 'Frontend',
-			icon: '🎨',
-			skills: ['React', 'Svelte', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS']
-		},
-		{
-			title: 'Backend',
-			icon: '⚙️',
-			skills: ['Node.js', 'Java', 'PostgreSQL', 'MongoDB', 'Spring Framework', 'PHP']
-		},
-		{
-			title: 'Data Science & ML',
-			icon: '🧠',
-			skills: [
-				'Python',
-				'pandas',
-				'NumPy',
-				'scikit-learn',
-				'Jupyter',
-				'PyTorch',
-				'Hugging Face',
-				'LoRA / QLoRA',
-				'OCR (VLMs)'
-			]
-		},
-		{
-			title: 'DevOps & Tools',
-			icon: '🛠️',
-			skills: ['Git', 'Docker', 'PowerBI', 'Linux', 'Vitest', 'AWS']
-		}
-	];
 
 	onMount(() => {
 		const observer = new IntersectionObserver(
@@ -74,31 +42,26 @@
 		</h2>
 	</div>
 
-	<!-- Skill cards -->
+	<!-- Stack tiles -->
 	<div
-		class="grid w-full max-w-6xl gap-4 transition-all duration-700 md:grid-cols-2"
+		class="grid w-full max-w-6xl grid-cols-1 gap-3 transition-all duration-700 md:grid-cols-2 lg:grid-cols-[1.9fr_1.35fr_1fr]"
 		style="opacity: {visible ? 1 : 0}; transform: translateY({visible
 			? '0'
 			: '20px'}); transition-delay: 0.1s"
 	>
-		{#each skillCategories as category, categoryIndex}
+		{#each stackCategories as category, categoryIndex (category.id)}
 			<div
-				class="flex-1 items-center rounded-xl border border-border bg-card p-4 transition-all duration-500 hover:border-primary/50 md:p-6"
+				class={[
+					'transition-all duration-500',
+					category.id === 'fullstack' && 'md:col-span-2 lg:col-span-1'
+				]}
 				style="
 					opacity: {visible ? 1 : 0};
 					transform: translateY({visible ? '0' : '20px'});
 					transition-delay: {visible ? `${0.15 + categoryIndex * 0.1}s` : '0s'};
 				"
 			>
-				<div class="mb-4 flex items-center gap-3 md:mb-6">
-					<span class="text-xl md:text-2xl">{category.icon}</span>
-					<h3 class="text-lg font-semibold text-foreground md:text-xl">{category.title}</h3>
-				</div>
-				<div class="flex flex-wrap gap-2">
-					{#each category.skills as skill}
-						<SkillBadge {skill} />
-					{/each}
-				</div>
+				<StackTile {category} class="h-full" />
 			</div>
 		{/each}
 	</div>
