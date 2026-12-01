@@ -28,7 +28,7 @@
 	<!-- Sliding indicator -->
 	<div
 		class="slide-indicator pointer-events-none absolute top-1 h-[calc(100%-8px)] w-[calc(50%-4px)] rounded-full bg-primary/20 shadow-sm shadow-primary/30 transition-transform duration-300 ease-in-out"
-		style="transform: translateX({currentLocale === 'en' ? 'calc(100% + 4px)' : '0'});"
+		style="transform: translateX({currentLocale === 'en' ? '100%' : '0'});"
 	></div>
 
 	<!-- PT side -->
